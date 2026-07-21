@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>欲泪成伦</title>
+<style>
+:root {
+  --bg: #1a0f14;
+  --text: #e8dcd0;
+  --accent: #d4a08a;
+  --muted: #8a7a74;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", serif;
+  background: linear-gradient(160deg, var(--bg), #1d1220, #150d1a);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+.hero { text-align: center; margin-bottom: 24px; }
+.hero-title {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  background: linear-gradient(135deg, #e8c8b0, var(--accent), #b89080);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+.hero-sub {
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: .2em;
+}
+.roles {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 500px;
+}
+.role-card {
+  background: rgba(255,255,255,.02);
+  border: 1px solid rgba(180,140,160,.08);
+  border-radius: 10px;
+  padding: 16px 20px;
+  min-width: 140px;
+  text-align: center;
+}
+.role-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #d8c0a8;
+  margin-bottom: 4px;
+}
+.role-tag {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: .1em;
+}
+.footer {
+  margin-top: 32px;
+  font-size: 10px;
+  color: rgba(255,255,255,.1);
+  letter-spacing: .15em;
+}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-title">欲泪成伦</div>
+  <div class="hero-sub">母 子 禁 忌</div>
+</div>
+<div class="roles">
+  <div class="role-card">
+    <div class="role-name">陈晓晴</div>
+    <div class="role-tag">母 亲</div>
+  </div>
+  <div class="role-card">
+    <div class="role-name">你</div>
+    <div class="role-tag">儿 子</div>
+  </div>
+  <div class="role-card">
+    <div class="role-name">林志强</div>
+    <div class="role-tag">父 亲</div>
+  </div>
+  <div class="role-card">
+    <div class="role-name">陈芳媛</div>
+    <div class="role-tag">小 姨</div>
+  </div>
+</div>
+<div class="footer">YU LEI CHENG LUN</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>欲泪成伦 · 选项</title>
+<style>
+:root {
+  --bg: rgba(26,15,20,.95);
+  --text: #e0d0c0;
+  --accent: #d4a08a;
+  --border: rgba(180,140,160,.15);
+  --hover: rgba(180,140,160,.1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+}
+.options-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 0;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.option-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.option-btn:hover {
+  background: var(--hover);
+  border-color: var(--accent);
+  color: #f0d8c8;
+}
+.option-num {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 10px;
+  opacity: .7;
+}
+</style>
+</head>
+<body>
+<div class="options-container" id="options"></div>
+<script>
+(function() {
+  var container = document.getElementById('options');
+  if (!container) return;
+  var text = container.parentElement ? container.parentElement.textContent : '';
+  if (!text) return;
+  var lines = text.split('|');
+  if (lines.length < 2) return;
+  container.innerHTML = '';
+  lines.forEach(function(line, i) {
+    var btn = document.createElement('span');
+    btn.className = 'option-btn';
+    btn.innerHTML = '<span class="option-num">' + (i + 1) + '</span> ' + line.trim();
+    btn.addEventListener('click', function() {
+      var input = document.querySelector('textarea');
+      if (input) {
+        input.value = line.trim();
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        var sendBtn = document.querySelector('.fa-paper-plane, [title="Send"], button:has(.fa-paper-plane)');
+        if (!sendBtn) {
+          var btns = document.querySelectorAll('button');
+          for (var j = 0; j < btns.length; j++) {
+            if (btns[j].textContent.includes('Send') || btns[j].title.includes('Send')) {
+              sendBtn = btns[j];
+              break;
+            }
+          }
+        }
+        if (sendBtn) sendBtn.click();
+      }
+    });
+    container.appendChild(btn);
+  });
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>欲泪成伦 · 状态栏</title>
+<style>
+:root {
+  --bg: #1a0f14;
+  --bg2: #1d1220;
+  --bg3: #150d1a;
+  --text: #e8dcd0;
+  --accent: #d4a08a;
+  --accent2: #c89880;
+  --label: #8a7a74;
+  --muted: #706058;
+  --border: rgba(180,140,160,.12);
+  --danger: #c04038;
+  --danger-bg: rgba(180,60,50,.1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.ysb {
+  max-width: 340px;
+  margin: 8px auto;
+  padding: 14px 16px;
+  background: linear-gradient(160deg, var(--bg), var(--bg2), var(--bg3));
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.015);
+}
+.ysb-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.ysb-icon { font-size: 13px; color: var(--accent); }
+.ysb-title { font-size: 15px; font-weight: 700; letter-spacing: .06em; background: linear-gradient(135deg, #e8c8b0, var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.ysb-meta { display: flex; gap: 16px; margin-bottom: 4px; }
+.ysb-meta-item { display: flex; align-items: center; gap: 4px; }
+.ysb-meta-icon { color: #5a4e54; font-size: 10px; }
+.ysb-meta-val { color: #a09088; font-size: 10px; }
+.ysb-divider { display: flex; align-items: center; gap: 10px; margin: 10px 0 8px; }
+.ysb-divider::before, .ysb-divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(160,120,140,.18), transparent); }
+.ysb-divider span { color: #706068; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.ysb-section { margin: 6px 0; }
+.ysb-row { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+.ysb-row-icon { font-size: 11px; width: 16px; text-align: center; flex-shrink: 0; }
+.ysb-row-lbl { color: var(--label); font-size: 11px; flex: 1; }
+.ysb-row-val { color: #c0b0a0; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ysb-bar { height: 4px; background: rgba(255,255,255,.03); border-radius: 2px; overflow: hidden; margin-bottom: 4px; }
+.ysb-bar-fill { height: 100%; border-radius: 2px; transition: width .5s ease; background: linear-gradient(90deg, #b89098, var(--accent), #d8b898); box-shadow: 0 0 8px rgba(200,150,130,.25); }
+.ysb-bar-fill.danger { background: linear-gradient(90deg, #a06050, var(--danger)); box-shadow: 0 0 8px rgba(180,60,50,.25); }
+.ysb-stage { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.ysb-stage-lbl { color: #605058; font-size: 10px; }
+.ysb-stage-badge { font-size: 11px; font-weight: 600; color: #d8c0a8; padding: 2px 10px; background: rgba(160,120,140,.1); border-radius: 10px; border: 1px solid rgba(160,120,140,.12); }
+.ysb-sus-guide { font-size: 10px; color: var(--muted); margin-top: 2px; padding-left: 22px; }
+.ysb-badge-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; padding-left: 22px; }
+.ysb-badge-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+.ysb-badge-dot.normal { background: #6bd4a0; }
+.ysb-badge-dot.warn { background: #d4a040; }
+.ysb-badge-dot.danger { background: var(--danger); }
+.ysb-badge-tag { font-size: 9px; color: #908080; }
+</style>
+</head>
+<body>
+<div class="ysb">
+  <div class="ysb-header">
+    <span class="ysb-icon">◈</span>
+    <span class="ysb-title">欲泪成伦</span>
+  </div>
+  <div class="ysb-meta">
+    <div class="ysb-meta-item"><span class="ysb-meta-icon">⊙</span><span class="ysb-meta-val">{{format_message_variable::stat_data.世界状态.时间.当前日期}} {{format_message_variable::stat_data.世界状态.时间.当前时间}}</span></div>
+    <div class="ysb-meta-item"><span class="ysb-meta-icon">⌂</span><span class="ysb-meta-val">{{format_message_variable::stat_data.世界状态.地点.当前地点}}</span></div>
+  </div>
+  <div class="ysb-divider"><span>陈晓晴 · 母子</span></div>
+  <div class="ysb-row">
+    <span class="ysb-row-icon">♥</span>
+    <span class="ysb-row-lbl">亲密度</span>
+    <span class="ysb-row-val">{{format_message_variable::stat_data.角色状态.陈晓晴.亲密度}}/100</span>
+  </div>
+  <div class="ysb-bar"><div class="ysb-bar-fill" style="width:{{format_message_variable::stat_data.角色状态.陈晓晴.亲密度}}%"></div></div>
+  <div class="ysb-stage">
+    <span class="ysb-stage-lbl">阶段</span>
+    <span class="ysb-stage-badge">{{format_message_variable::stat_data.关系状态.母子关系.实际关系}}</span>
+  </div>
+  <div class="ysb-divider"><span>林志强 · 父亲</span></div>
+  <div class="ysb-row">
+    <span class="ysb-row-icon">◉</span>
+    <span class="ysb-row-lbl">怀疑度</span>
+    <span class="ysb-row-val">{{format_message_variable::stat_data.角色状态.林志强.怀疑度}}/100</span>
+  </div>
+  <div class="ysb-bar"><div class="ysb-bar-fill danger" style="width:{{format_message_variable::stat_data.角色状态.林志强.怀疑度}}%"></div></div>
+  <div class="ysb-sus-guide">
+    <div class="ysb-badge-row">
+      <span class="ysb-badge-dot normal"></span><span class="ysb-badge-tag">0-30 正常</span>
+      <span class="ysb-badge-dot warn"></span><span class="ysb-badge-tag">30-50 留意</span>
+      <span class="ysb-badge-dot warn"></span><span class="ysb-badge-tag">50-70 观察</span>
+      <span class="ysb-badge-dot danger"></span><span class="ysb-badge-tag">70-90 调查</span>
+      <span class="ysb-badge-dot danger"></span><span class="ysb-badge-tag">90-100 证据</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
